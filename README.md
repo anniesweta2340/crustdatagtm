@@ -8,19 +8,30 @@ the backend runs a live person-search for that segment's target titles.
 
 ## Run it
 
+`public/index.html` is fully standalone — **just open it.** No install, no
+server. Double-click the file, or host it anywhere static (GitHub Pages,
+Netlify, S3). Paste your API key in the sidebar and hit Refresh.
+
+It calls `api.crustdata.com` directly from the browser, which works because the
+API returns permissive CORS headers:
+
 ```
-npm install
-node server.js
+access-control-allow-origin:  <reflects any origin, including null for file://>
+access-control-allow-headers: authorization, content-type, x-api-version
 ```
 
-Then open **http://localhost:3000**.
+The key is typed in at runtime and lives only in browser memory. It is **not**
+hardcoded in the page and must never be committed.
 
-> Open the `localhost:3000` URL, not the `public/index.html` file directly.
-> Opening the file over `file://` makes the browser unable to reach the
-> backend, and every Refresh fails with a "Failed to parse URL" error.
+### Optional: the local server
 
-The API key is entered in the browser and forwarded to this local server as a
-request header. It is never written to disk and never committed.
+`server.js` does the same thing via a local proxy and is no longer required.
+It only matters if you want the key handled server-side instead of in the
+browser:
+
+```
+npm install && node server.js   # then http://localhost:3000
+```
 
 ## API details (confirmed live)
 

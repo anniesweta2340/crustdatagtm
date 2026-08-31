@@ -255,6 +255,90 @@ function renderSidebar() {
   });
 }
 
+// ---- Crustdata API (called directly from the browser) -------------------
+// api.crustdata.com sends CORS headers allowing authorization / content-type /
+// x-api-version from any origin, so no backend proxy is needed. The key is
+// typed in by whoever is using the page and lives only in memory — it is never
+// hardcoded here and must never be committed.
+const CRUSTDATA_URL = 'https://api.crustdata.com/person/search';
+const CRUSTDATA_API_VERSION = '2025-11-01';
+const RESULTS_PER_REFRESH = 15;
+
+const TITLE_FIELD = 'experience.employment_details.current.title';
+const INDUSTRY_FIELD = 'experience.employment_details.current.company_industries';
+const RECENTLY_CHANGED_JOBS = { field: 'recently_changed_jobs', type: '=', value: true };
+
+// Every industry/title value below was verified against the live autocomplete
+// endpoint — unknown values return zero rows silently.
+const SEGMENT_FILTERS = {
+  law: [
+    { field: INDUSTRY_FIELD, type: 'in', value: ['Law Practice', 'Legal Services'] },
+    { field: TITLE_FIELD, type: 'in', value: ['Partner', 'General Counsel', 'Estate Planning Attorney', 'Trust Officer'] },
+    RECENTLY_CHANGED_JOBS,
+  ],
+  luxury: [
+    { field: INDUSTRY_FIELD, type: 'in', value: ['Luxury Goods & Jewelry', 'Apparel & Fashion'] },
+    { field: TITLE_FIELD, type: 'in', value: ['Creative Director', 'Chief Marketing Officer', 'Private Wealth Advisor', 'Wealth Management Advisor', 'Private Banking Relationship Manager'] },
+    RECENTLY_CHANGED_JOBS,
+  ],
+  tech: [
+    { field: INDUSTRY_FIELD, type: 'in', value: ['Software Development', 'Information Technology & Services'] },
+    { field: TITLE_FIELD, type: 'in', value: ['Chief Revenue Officer', 'Vice President of Sales'] },
+    RECENTLY_CHANGED_JOBS,
+  ],
+  consulting: [
+    { field: INDUSTRY_FIELD, type: 'in', value: ['Business Consulting and Services'] },
+    { field: TITLE_FIELD, type: 'in', value: ['Partner', 'Principal'] },
+    RECENTLY_CHANGED_JOBS,
+  ],
+  recruiting: [
+    { field: INDUSTRY_FIELD, type: 'in', value: ['Staffing and Recruiting'] },
+    { field: TITLE_FIELD, type: 'in', value: ['Managing Partner', 'Director of Recruiting'] },
+    RECENTLY_CHANGED_JOBS,
+  ],
+  hr: [
+    { field: TITLE_FIELD, type: 'in', value: ['Chief People Officer', 'Vice President Human Resources'] },
+    RECENTLY_CHANGED_JOBS,
+  ],
+};
+
+function relativeTime(dateStr) {
+  if (!dateStr) return null;
+  const then = new Date(dateStr);
+  if (isNaN(then)) return null;
+  const days = Math.floor((Date.now() - then.getTime()) / 86400000);
+  if (days < 0) return null;
+  if (days < 14) return `${Math.max(days, 0)}d ago`;
+  if (days < 60) return `${Math.floor(days / 7)}w ago`;
+  if (days < 730) return `${Math.floor(days / 30)}mo ago`;
+  return `${Math.floor(days / 365)}y ago`;
+}
+
+function asOne(x) { return Array.isArray(x) ? (x[0] || {}) : (x || {}); }
+
+// v2 responses nest under basic_profile / experience / education / social_handles.
+function normalizePerson(p) {
+  const bp = p.basic_profile || p;
+  const emp = asOne(p.experience && p.experience.employment_details && p.experience.employment_details.current);
+  const school = asOne(p.education && p.education.schools);
+  const loc = bp.location;
+  const location = (typeof loc === 'string' ? loc : loc && [loc.city, loc.state, loc.country].filter(Boolean).join(', ')) || null;
+  const linkedin = (p.social_handles && p.social_handles.professional_network_identifier
+    && p.social_handles.professional_network_identifier.profile_url) || null;
+
+  return {
+    name: bp.name || null,
+    headline: bp.headline || null,
+    title: emp.title || null,
+    company: emp.company_name || emp.name || null,
+    start_date: emp.start_date || null,
+    moved_relative: relativeTime(emp.start_date),
+    location,
+    education: school.school || null,
+    linkedin_url: linkedin,
+  };
+}
+
 async function fetchLiveSignals(segId) {
   const key = apiKey();
   if (!key) return;
@@ -262,13 +346,23 @@ async function fetchLiveSignals(segId) {
   if (btn) { btn.disabled = true; btn.textContent = 'Refreshing…'; }
 
   try {
-    const res = await fetch(`/api/signals/${segId}`, {
+    const res = await fetch(CRUSTDATA_URL, {
       method: 'POST',
-      headers: { 'x-crustdata-key': key },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${key}`,
+        'x-api-version': CRUSTDATA_API_VERSION,
+      },
+      body: JSON.stringify({
+        filters: { op: 'and', conditions: SEGMENT_FILTERS[segId] },
+        limit: RESULTS_PER_REFRESH,
+      }),
     });
-    const json = await res.json();
-    if (!res.ok) throw new Error(json.error || 'Request failed');
-    liveCache[segId] = { people: json.people, fetched_at: json.fetched_at };
+    const text = await res.text();
+    if (!res.ok) throw new Error(`Crustdata ${res.status}: ${text.slice(0, 300)}`);
+    const json = JSON.parse(text);
+    const list = json.profiles || json.results || json.people || (Array.isArray(json) ? json : []);
+    liveCache[segId] = { people: list.map(normalizePerson), fetched_at: new Date().toISOString() };
   } catch (err) {
     liveCache[segId] = { error: err.message };
   }
