@@ -1,7 +1,8 @@
 # Crustdata Segment Briefing
 
-A dashboard of 6 GTM segments (Law, Luxury, Tech, Consulting, Recruiting, HR),
-each with a business case, live Crustdata signals, and outreach angles.
+A dashboard of 7 GTM segments (Law, Luxury, Tech, Consulting, Recruiting, HR,
+Education), each with a business case, live Crustdata signals, and outreach
+angles.
 
 Enter a Crustdata API key in the sidebar, pick a segment, hit **Refresh**, and
 the backend runs a live person-search for that segment's target titles.
@@ -104,6 +105,7 @@ selected per move.
 | Consulting | Partner/Principal moves, new practice launches |
 | Recruiting | Staffing firm leadership moves |
 | HR | CPO / VP HR hires |
+| Education | Career services leadership, coaches, employer relations |
 
 All six use `recently_changed_jobs` as the trigger — the signal is the move
 itself, which is what opens a vendor evaluation window.

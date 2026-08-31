@@ -17,6 +17,7 @@
     --c-consulting: #B5563C;
     --c-recruiting: #8A6BA8;
     --c-hr: #7C9473;
+    --c-education: #B56B85;
   }
 
   * { box-sizing: border-box; }
@@ -226,6 +227,28 @@ const segments = [
         sample: "Saw you joined [Company] — new HR leaders coming in around a few hundred employees usually find comp benchmarking starting to break down." },
     ],
     howto: [ {k:'Register', v:'Educational, benchmarked.'}, {k:'Timing', v:'Right at the threshold.'}, {k:'Channel', v:'Email + benchmark stat.'}, {k:'Avoid', v:'Selling before the pain is real.'} ] },
+  { id: 'education', name: 'Education', color: 'var(--c-education)', eyebrow: 'Segment 07 — Education', title: 'Business school career services',
+    lede: "Career services teams are measured on placement outcomes, but the students doing the actual searching are handed nothing better than a free LinkedIn account.",
+    caseBullets: [
+      "An MBA student running a job search is doing textbook GTM research — mapping target companies, finding alumni who can refer them, and working out who is actually hiring right now. That is the same workflow a sales team runs, just pointed at their own career.",
+      "This is the rare segment where the buyer and the end user are different people, and that helps: career services buys the seats, hundreds of students use them, and the school gets a differentiator it can put in front of admitted students.",
+      "Placement rate is a ranked, published metric. Tooling that measurably improves it is defensible budget, not discretionary spend — and the buying window opens when a new director arrives with a mandate to move that number.",
+    ],
+    fallbackSignals: ["New Director of Career Services hires arrive with a mandate and a tooling budget.", "Assistant Dean appointments over career services signal a program-level rethink.", "Employer relations hires mean the school is actively rebuilding its recruiting pipeline.", "Career coach and advisor headcount growth signals investment in student-facing support."],
+    whoText: "Career services leadership owns the budget; coaches and employer relations staff are the ones who would use it daily.",
+    whoTitles: ['Director of Career Services', 'Assistant Dean', 'Career Coach', 'Career Counselor', 'Career Advisor', 'Employer Relations Manager'],
+    moves: [
+      { label: 'Career services leadership', titles: ['Director of Career Services', 'Assistant Dean'],
+        outreach: "Lead with the placement metric they are accountable for — this buyer thinks in outcomes and rankings, not features.",
+        sample: "Saw you're now leading career services at [School] — most incoming directors are inheriting a placement number they're expected to move, and student-side company research is usually the least-equipped part of that." },
+      { label: 'Coaches & advisors', titles: ['Career Coach', 'Career Counselor', 'Career Advisor'],
+        outreach: "Talk about the student workflow, not the institution. This is the person who sees where the search actually breaks down.",
+        sample: "Saw you're advising students at [School] — the hardest part of a search is usually working out which companies are genuinely hiring and who inside them will take a referral call." },
+      { label: 'Employer relations', titles: ['Employer Relations Manager', 'Employer Relations Specialist'],
+        outreach: "Frame it as pipeline intelligence — they are effectively running BD for the school and are measured on employer breadth.",
+        sample: "Saw you're building employer relationships at [School] — knowing which firms are expanding headcount before recruiting season is the difference between a warm intro and a cold one." },
+    ],
+    howto: [ {k:'Register', v:'Outcome-focused, student-centered.'}, {k:'Timing', v:'Well before recruiting season.'}, {k:'Proof', v:'Offer a pilot with one cohort.'}, {k:'Avoid', v:'Enterprise sales-tool framing.'} ] },
 ];
 
 let active = 'law';
@@ -298,6 +321,11 @@ const SEGMENT_FILTERS = {
   ],
   hr: [
     { field: TITLE_FIELD, type: 'in', value: ['Chief People Officer', 'Vice President Human Resources'] },
+    RECENTLY_CHANGED_JOBS,
+  ],
+  education: [
+    { field: INDUSTRY_FIELD, type: 'in', value: ['Higher Education', 'Education Administration Programs', 'Education Management'] },
+    { field: TITLE_FIELD, type: 'in', value: ['Director of Career Services', 'Assistant Dean', 'Career Coach', 'Career Counselor', 'Career Advisor', 'Employer Relations Manager', 'Employer Relations Specialist'] },
     RECENTLY_CHANGED_JOBS,
   ],
 };
