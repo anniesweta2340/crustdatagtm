@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Segment Briefing — Crustdata GTM Expansion</title>
+<style>
+  :root {
+    --ink: #12141A;
+    --panel: #1B1E27;
+    --panel-line: #2B2F3B;
+    --paper: #E9E6DC;
+    --paper-dim: #A9A79C;
+
+    --c-law: #5B7A9D;
+    --c-luxury: #C9A227;
+    --c-tech: #4FA88F;
+    --c-consulting: #B5563C;
+    --c-recruiting: #8A6BA8;
+    --c-hr: #7C9473;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+
+  .app { display: flex; min-height: 100vh; }
+
+  .sidebar { width: 260px; flex-shrink: 0; border-right: 1px solid var(--panel-line); padding: 24px 0; }
+
+  .sidebar-head { padding: 0 24px 20px 24px; border-bottom: 1px solid var(--panel-line); margin-bottom: 12px; }
+  .sidebar-head .kicker { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.03em; color: var(--paper-dim); margin-bottom: 6px; }
+  .sidebar-head h1 { font-size: 18px; font-weight: 400; line-height: 1.3; margin: 0; }
+
+  .key-box { padding: 16px 24px; border-bottom: 1px solid var(--panel-line); margin-bottom: 8px; }
+  .key-box label { display: block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; color: var(--paper-dim); margin-bottom: 6px; }
+  .key-box input {
+    width: 100%; background: var(--panel); border: 1px solid var(--panel-line); color: var(--paper);
+    padding: 8px 10px; border-radius: 4px; font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  .key-status { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; color: var(--paper-dim); margin-top: 6px; }
+
+  .seg-btn {
+    display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: none; color: var(--paper);
+    text-align: left; padding: 12px 24px; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 14px; opacity: 0.55; transition: opacity 0.15s ease, background 0.15s ease; border-left: 2px solid transparent;
+  }
+  .seg-btn:hover { opacity: 0.85; }
+  .seg-btn.active { opacity: 1; background: var(--panel); border-left: 2px solid var(--dot); }
+  .seg-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); flex-shrink: 0; }
+  .seg-name { flex: 1; }
+
+  .main { flex: 1; padding: 48px 64px 80px 64px; max-width: 880px; }
+
+  .seg-header { margin-bottom: 32px; }
+  .seg-eyebrow { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--dot); margin-bottom: 10px; }
+  .seg-title { font-size: 38px; font-weight: 400; line-height: 1.15; margin: 0 0 14px 0; }
+  .seg-lede { font-size: 17px; line-height: 1.6; max-width: 62ch; color: var(--paper); }
+
+  section.block { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--panel-line); }
+  .block-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .block-label { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; color: var(--dot); margin: 0; }
+
+  .refresh-btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px;
+    background: var(--panel); border: 1px solid var(--panel-line); color: var(--paper); padding: 5px 12px;
+    border-radius: 4px; cursor: pointer;
+  }
+  .refresh-btn:hover { border-color: var(--dot); }
+  .refresh-btn:disabled { opacity: 0.5; cursor: default; }
+
+  .block p { font-size: 16px; line-height: 1.7; margin: 0 0 12px 0; max-width: 68ch; }
+
+  ul.case-list { margin: 0; padding: 0; list-style: none; max-width: 68ch; }
+  ul.case-list li { font-size: 16px; line-height: 1.7; padding: 0 0 14px 22px; position: relative; }
+  ul.case-list li:last-child { padding-bottom: 0; }
+  ul.case-list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; background: var(--dot); border-radius: 50%; }
+
+  ul.signal-list { margin: 0; padding: 0; list-style: none; max-width: 68ch; }
+  ul.signal-list li { font-size: 15px; line-height: 1.6; padding: 10px 0 10px 20px; border-bottom: 1px solid var(--panel-line); position: relative; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  ul.signal-list li:last-child { border-bottom: none; }
+  ul.signal-list li::before { content: ""; position: absolute; left: 0; top: 19px; width: 6px; height: 6px; background: var(--dot); border-radius: 50%; }
+
+  .person-card { padding-top: 12px; padding-bottom: 16px; }
+  .person-name { font-size: 15px; font-weight: 600; color: var(--paper); display: flex; align-items: baseline; gap: 10px; }
+  .person-name a { color: var(--dot); font-size: 12px; font-weight: 400; text-decoration: none; }
+  .person-name a:hover { text-decoration: underline; }
+  .person-meta { font-size: 12px; color: var(--paper-dim); margin-top: 3px; }
+  .person-outreach { font-size: 13px; line-height: 1.55; color: var(--paper); margin-top: 8px; background: var(--panel); border-left: 2px solid var(--dot); padding: 10px 14px; }
+
+  .live-note { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--paper-dim); margin-top: 8px; }
+  .live-error { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--c-consulting); background: var(--panel); border-left: 2px solid var(--c-consulting); padding: 12px 16px; }
+
+  .outreach-sample {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.65;
+    background: var(--panel); border-left: 2px solid var(--dot); padding: 16px 20px; max-width: 60ch; color: var(--paper); margin-top: 4px;
+  }
+
+  .move-block { margin-bottom: 24px; }
+  .move-block:last-child { margin-bottom: 0; }
+  .move-label { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--paper-dim); margin-bottom: 8px; }
+
+  .title-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .title-chip { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px; padding: 5px 14px; color: var(--paper); }
+
+  .howto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; max-width: 68ch; }
+  .howto-item .k { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--paper-dim); margin-bottom: 4px; }
+  .howto-item .v { font-size: 15px; line-height: 1.5; }
+
+  @media (max-width: 800px) {
+    .app { flex-direction: column; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--panel-line); }
+    .main { padding: 32px 24px 60px 24px; }
+    .howto-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="kicker">CRUSTDATA · SEGMENT BRIEFING</div>
+      <h1>Untapped GTM verticals</h1>
+    </div>
+    <div class="key-box">
+      <label for="apiKey">Crustdata API key</label>
+      <input type="password" id="apiKey" placeholder="Paste your key" />
+      <div class="key-status" id="keyStatus">Not connected — signals below are illustrative.</div>
+    </div>
+  </nav>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+const segments = [
+  { id: 'law', name: 'Law', color: 'var(--c-law)', eyebrow: 'Segment 01 — Legal', title: 'Law firms',
+    lede: "Legal tech spend is large, but most sales-intelligence data is trained on SaaS company shapes that don't exist at law firms.",
+    caseBullets: [
+      "The buying moment at a firm rarely looks like a funding round — it looks like a partner bringing a book of business to a new firm, or a new GC opening a 90-day vendor evaluation window.",
+      "This segment also connects directly to Luxury: trust & estate counsel is one of the most direct professional touchpoints to families navigating the $124 trillion Great Wealth Transfer, making it a natural cross-segment signal rather than an isolated practice area.",
+    ],
+    fallbackSignals: ["Partner lateral moves signal a new-firm vendor evaluation window.", "New practice group launches mean fresh, unformed budget.", "General Counsel hires predict an outside-counsel selection cycle.", "Trust & estate / private client counsel hires are a direct professional bridge to families in active succession planning — the shared thread with Luxury."],
+    whoText: "The person who owns the vendor decision, not office admin — plus the private-client side, where the Great Wealth Transfer angle lives.",
+    whoTitles: ['Partner', 'General Counsel', 'Estate Planning Attorney', 'Trust Officer'],
+    moves: [
+      { label: 'Partner & GC moves', titles: ['Partner', 'General Counsel'],
+        outreach: "Reference the specific move and connect it to an operational reality, not a feature list.",
+        sample: "Saw you joined [Firm] to build out the IP practice — standing up a new group usually means re-papering case management workflows from scratch." },
+      { label: 'Trust & estate / wealth-transfer', titles: ['Estate Planning Attorney', 'Trust Officer'],
+        outreach: "Frame this as the professional bridge to families in active succession planning, not a generic legal-tech pitch.",
+        sample: "Saw you're advising on trust & estate matters at [Firm] — with the Great Wealth Transfer accelerating, firms in this practice are re-evaluating how they track client-side wealth events." },
+    ],
+    howto: [ {k:'Register', v:'Formal, named sender.'}, {k:'Timing', v:'1–2 weeks after the signal.'}, {k:'Channel', v:'Email first.'}, {k:'Avoid', v:'"Quick question" SaaS tone.'} ] },
+  { id: 'luxury', name: 'Luxury', color: 'var(--c-luxury)', eyebrow: 'Segment 02 — Luxury & Fashion', title: 'Luxury & fashion',
+    lede: "Maisons run through privately held conglomerates with almost none of the public hiring signal generic GTM data relies on.",
+    caseBullets: [
+      "Nearly every operational shift in luxury traces back to a leadership change. A new creative director doesn't just mean new campaigns — it means new asset pipelines, new personalization systems, a full digital relaunch cycle.",
+      "Vendors selling into this space are almost always too early or too late, because they're watching the wrong signal entirely.",
+      "A second, less obvious opportunity sits underneath the industry's own conversation about the $124 trillion Great Wealth Transfer: brands can't target wealthy heirs directly — Crustdata has no net-worth or asset data — but they can reach the professional intermediaries actively being restructured around that transfer right now: family office principals, next-gen advisory hires, and private banking headcount growth. That's a real, professionally-visible signal, not a private one.",
+    ],
+    fallbackSignals: ["New Creative Director or CMO appointments precede a rebrand cycle.", "Brand legal/IP counsel hires signal brand-protection tooling investment.", "E-commerce headcount growth signals an active platform evaluation.", "Family office and \"Next Generation\" title hires are a visible, professional signal of wealth actively passing to a new steward.", "Private wealth advisor / private banking headcount growth signals firms staffing up to retain heirs as clients."],
+    whoText: "Two distinct buyers live in this segment — brand-side creative leadership, and the wealth-services intermediaries downstream of the Great Wealth Transfer.",
+    whoTitles: ['Creative Director', 'Chief Marketing Officer', 'Private Wealth Advisor', 'Wealth Management Advisor', 'Private Banking Relationship Manager'],
+    moves: [
+      { label: 'Creative & brand leadership', titles: ['Creative Director', 'Chief Marketing Officer'],
+        outreach: "Lead with a specific, brand-fluent observation. Luxury teams are flooded — brevity signals competence.",
+        sample: "Noticed [Brand] brought on a new Creative Director this quarter — worth a short look at how [peer brand] handled the stack change?" },
+      { label: 'Wealth-transfer intermediaries', titles: ['Private Wealth Advisor', 'Wealth Management Advisor', 'Private Banking Relationship Manager'],
+        outreach: "Position this as the professional infrastructure behind the Great Wealth Transfer, not a luxury-brand pitch.",
+        sample: "Saw you're advising private clients at [Firm] — as the Great Wealth Transfer accelerates, teams like yours are often the first professional touchpoint with next-gen heirs." },
+    ],
+    howto: [ {k:'Register', v:'Visual, brand-literate.'}, {k:'Timing', v:'60–90 days post-appointment.'}, {k:'Length', v:'Short.'}, {k:'Avoid', v:'Generic "retail" framing.'} ] },
+  { id: 'tech', name: 'Tech', color: 'var(--c-tech)', eyebrow: 'Segment 03 — Technology', title: 'Technology',
+    lede: "Crustdata's core, well-served segment — included as the baseline the other five are measured against.",
+    caseBullets: ["Tech buyers move fast and watch the same public signals as everyone selling to them."],
+    fallbackSignals: ["Funding rounds are the highest-intent, most contested trigger.", "GTM/RevOps headcount growth signals an active tool evaluation.", "Exec hires (VP Sales, CRO) usually mean a stack review."],
+    whoText: "Revenue leadership — the people who own the GTM stack budget.",
+    whoTitles: ['Chief Revenue Officer', 'Vice President of Sales'],
+    moves: [
+      { label: 'Revenue leadership hires', titles: ['Chief Revenue Officer', 'Vice President of Sales'],
+        outreach: "Standard high-intent, trigger-based outreach still works because the buyer expects it.",
+        sample: "Congrats on the new role — companies bringing in revenue leadership at this stage usually see [pain] show up within two quarters." },
+    ],
+    howto: [ {k:'Register', v:'Direct, fast.'}, {k:'Timing', v:'Days, not weeks.'}, {k:'Channel', v:'Email + LinkedIn.'}, {k:'Note', v:'Crowded — differentiate.'} ] },
+  { id: 'consulting', name: 'Consulting', color: 'var(--c-consulting)', eyebrow: 'Segment 04 — Consulting', title: 'Consulting firms',
+    lede: "Firms buy research tooling constantly but are pitched as generic \"professional services,\" never against proposal cycles.",
+    caseBullets: ["A firm doesn't announce a research-tooling need — it announces a new practice area, and that's the same signal."],
+    fallbackSignals: ["New practice area launches mean active proposal-writing capacity.", "Partner hires from competitors bring an existing client pipeline.", "Vertical headcount growth signals a push into that industry."],
+    whoText: "Whoever owns the practice P&L, not business development.",
+    whoTitles: ['Partner', 'Principal'],
+    moves: [
+      { label: 'Partner & Principal moves', titles: ['Partner', 'Principal'],
+        outreach: "Tie directly to the proposal cycle — match this buyer's analytical register.",
+        sample: "Saw you joined [Firm] as Partner — a lateral like this usually means a wave of RFP prep and new-practice standup is coming." },
+    ],
+    howto: [ {k:'Register', v:'Analytical, peer-referenced.'}, {k:'Target', v:'Principals, not just BD.'}, {k:'Timing', v:'As soon as public.'}, {k:'Avoid', v:'Feature lists.'} ] },
+  { id: 'recruiting', name: 'Recruiting', color: 'var(--c-recruiting)', eyebrow: 'Segment 05 — Recruiting & Staffing', title: 'Recruiting & staffing',
+    lede: "Staffing firms are direct beneficiaries of this exact data, but are sold generic \"candidate sourcing\" tools instead.",
+    caseBullets: ["A recruiter's real question is \"who's about to need to hire urgently\" — an org-change question, not a resume-matching one."],
+    fallbackSignals: ["Headcount growth by department identifies who is hiring urgently.", "Executive departures signal an imminent backfill need.", "Funding rounds predict a hiring surge 3–6 months out."],
+    whoText: "Owners and recruiting leadership at staffing firms — the people who feel a hiring surge in their own client pipeline first.",
+    whoTitles: ['Managing Partner', 'Director of Recruiting'],
+    moves: [
+      { label: 'Staffing firm leadership', titles: ['Managing Partner', 'Director of Recruiting'],
+        outreach: "Skip narrative — lead with a concrete, numbered lead list.",
+        sample: "Flagged a handful of companies in your niche that are about to need to hire aggressively — worth a look before your competitors get there." },
+    ],
+    howto: [ {k:'Register', v:'Transactional.'}, {k:'Proof', v:'Sample list before any ask.'}, {k:'Timing', v:'As close to signal as possible.'}, {k:'Channel', v:'Email, list attached.'} ] },
+  { id: 'hr', name: 'HR', color: 'var(--c-hr)', eyebrow: 'Segment 06 — HR & People', title: 'HR & people teams',
+    lede: "HR tech buyers are triggered by org-structure changes that are already trackable, just never packaged for this buyer.",
+    caseBullets: ["Growth breaks HR processes at predictable thresholds — that's a knowable moment, not a guess."],
+    fallbackSignals: ["Rapid headcount growth signals scaling pains.", "New CHRO/VP People hires open a stack evaluation window.", "M&A activity creates an immediate integration tooling need."],
+    whoText: "The people who own the HR tooling budget once growth breaks their process.",
+    whoTitles: ['Chief People Officer', 'Vice President Human Resources'],
+    moves: [
+      { label: 'CPO / VP HR hires', titles: ['Chief People Officer', 'Vice President Human Resources'],
+        outreach: "Lead with educational, benchmark-driven framing tied to the growth stage.",
+        sample: "Saw you joined [Company] — new HR leaders coming in around a few hundred employees usually find comp benchmarking starting to break down." },
+    ],
+    howto: [ {k:'Register', v:'Educational, benchmarked.'}, {k:'Timing', v:'Right at the threshold.'}, {k:'Channel', v:'Email + benchmark stat.'}, {k:'Avoid', v:'Selling before the pain is real.'} ] },
+];
+
+let active = 'law';
+const liveCache = {}; // segment -> { data, fetched_at } | { error }
+
+function apiKey() { return document.getElementById('apiKey').value.trim(); }
+
+function renderSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  segments.forEach(seg => {
+    const btn = document.createElement('button');
+    btn.className = 'seg-btn' + (seg.id === active ? ' active' : '');
+    btn.style.setProperty('--dot', seg.color);
+    btn.innerHTML = `<span class="seg-dot"></span><span class="seg-name">${seg.name}</span>`;
+    btn.addEventListener('click', () => {
+      active = seg.id;
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMain();
+    });
+    sidebar.appendChild(btn);
+  });
+
+  document.getElementById('apiKey').addEventListener('input', () => {
+    const status = document.getElementById('keyStatus');
+    status.textContent = apiKey() ? 'Key entered — hit Refresh on a segment to pull live signals.' : 'Not connected — signals below are illustrative.';
+  });
+}
+
+async function fetchLiveSignals(segId) {
+  const key = apiKey();
+  if (!key) return;
+  const btn = document.getElementById('refreshBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Refreshing…'; }
+
+  try {
+    const res = await fetch(`/api/signals/${segId}`, {
+      method: 'POST',
+      headers: { 'x-crustdata-key': key },
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Request failed');
+    liveCache[segId] = { people: json.people, fetched_at: json.fetched_at };
+  } catch (err) {
+    liveCache[segId] = { error: err.message };
+  }
+  if (active === segId) renderMain();
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+function matchMove(seg, person) {
+  const title = (person.title || '').toLowerCase();
+  return seg.moves.find(m => m.titles.some(t => title.includes(t.toLowerCase()))) || seg.moves[0];
+}
+
+function personalizeOutreach(seg, person) {
+  const role = [person.title, person.company].filter(Boolean).join(' at ');
+  if (!role) return `${person.name || 'This person'} matched the segment's search criteria — no employer details came back to personalize further.`;
+  const when = person.moved_relative ? ` ${person.moved_relative}` : '';
+  const move = matchMove(seg, person);
+  return `${person.name} is now ${role}${when}. ${move.outreach}`;
+}
+
+function personCard(seg, person) {
+  const name = person.name || 'Unnamed';
+  const roleLine = [person.title, person.company].filter(Boolean).join(' at ');
+  const meta = [roleLine, person.moved_relative, person.location].filter(Boolean).join(' · ');
+  const link = person.linkedin_url
+    ? `<a href="${escapeHtml(person.linkedin_url)}" target="_blank" rel="noopener">LinkedIn ↗</a>`
+    : '';
+  return `
+    <li class="person-card">
+      <div class="person-name">${escapeHtml(name)} ${link}</div>
+      <div class="person-meta sans">${escapeHtml(meta || 'No employer data returned')}</div>
+      <div class="person-outreach sans">${escapeHtml(personalizeOutreach(seg, person))}</div>
+    </li>`;
+}
+
+function moveBlock(seg, move, live) {
+  const matched = live && live.people ? live.people.find(p => matchMove(seg, p) === move) : null;
+  const example = matched ? personalizeOutreach(seg, matched) : move.sample;
+  const note = matched ? `Real example, built from ${matched.name || 'a live match'}.` : 'Illustrative example — enter your API key and refresh for a real one.';
+  return `
+    <div class="move-block">
+      <div class="move-label sans">${escapeHtml(move.label)}</div>
+      <p>${escapeHtml(move.outreach)}</p>
+      <div class="outreach-sample">${escapeHtml(example)}</div>
+      <div class="live-note">${escapeHtml(note)}</div>
+    </div>`;
+}
+
+function renderMain() {
+  const seg = segments.find(s => s.id === active);
+  const main = document.getElementById('main');
+  main.style.setProperty('--dot', seg.color);
+
+  const live = liveCache[seg.id];
+  let signalHtml;
+  if (live && live.error) {
+    signalHtml = `<div class="live-error">Live fetch failed: ${live.error}</div>`;
+  } else if (live && live.people) {
+    signalHtml = live.people.length
+      ? `<ul class="signal-list">${live.people.map(p => personCard(seg, p)).join('')}</ul>
+         <div class="live-note">Live data, fetched ${new Date(live.fetched_at).toLocaleString()} — ${live.people.length} people.</div>`
+      : `<div class="live-note">No live matches returned for this segment right now. Live data, fetched ${new Date(live.fetched_at).toLocaleString()}.</div>`;
+  } else {
+    signalHtml = `<ul class="signal-list">${seg.fallbackSignals.map(s => `<li>${s}</li>`).join('')}</ul>
+      <div class="live-note">Illustrative — enter your API key and refresh for live signals.</div>`;
+  }
+
+  main.innerHTML = `
+    <div class="seg-header">
+      <div class="seg-eyebrow">${seg.eyebrow}</div>
+      <h2 class="seg-title">${seg.title}</h2>
+      <p class="seg-lede">${seg.lede}</p>
+    </div>
+
+    <section class="block">
+      <p class="block-label sans">The business case</p>
+      <ul class="case-list">${seg.caseBullets.map(c => `<li>${c}</li>`).join('')}</ul>
+    </section>
+
+    <section class="block">
+      <div class="block-label-row">
+        <p class="block-label sans">The signal</p>
+        <button class="refresh-btn" id="refreshBtn">Refresh</button>
+      </div>
+      ${signalHtml}
+    </section>
+
+    <section class="block">
+      <p class="block-label sans">Who to reach out to</p>
+      <p>${seg.whoText}</p>
+      <div class="title-chips">${seg.whoTitles.map(t => `<span class="title-chip">${t}</span>`).join('')}</div>
+    </section>
+
+    <section class="block">
+      <p class="block-label sans">The outreach angle</p>
+      ${seg.moves.map(m => moveBlock(seg, m, live)).join('')}
+    </section>
+
+    <section class="block">
+      <p class="block-label sans">How to reach out</p>
+      <div class="howto-grid">
+        ${seg.howto.map(h => `<div class="howto-item"><div class="k sans">${h.k}</div><div class="v">${h.v}</div></div>`).join('')}
+      </div>
+    </section>
+  `;
+
+  document.getElementById('refreshBtn').addEventListener('click', () => fetchLiveSignals(seg.id));
+}
+
+renderSidebar();
+renderMain();
+</script>
+
+</body>
+</html>

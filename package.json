@@ -1,0 +1,13 @@
+{
+  "name": "crustdata-gtm-tool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Segment signal + outreach dashboard, backed live by Crustdata.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
